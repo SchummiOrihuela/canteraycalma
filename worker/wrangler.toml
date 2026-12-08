@@ -1,0 +1,13 @@
+name = "cc-lista"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+# 1) npx wrangler kv namespace create LISTA  -> pega el id aquí
+[[kv_namespaces]]
+binding = "LISTA"
+id = "PEGA_AQUI_EL_ID"
+
+[vars]
+FROM_EMAIL = "Cantera & Calma <hola@canteraycalma.com>"  # dominio verificado en Resend
+GUIA_URL = "https://www.canteraycalma.com/blog/3-dias-malinalco/"
+# AVISO_EMAIL y RESEND_API_KEY van como secretos (ver README)
