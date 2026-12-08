@@ -1889,6 +1889,40 @@
   </div>
 </section>
 
+
+<!-- ===================== CAPTURA DE CORREO ===================== -->
+<!-- Oculta hasta configurar CC_LISTA_ENDPOINT (URL del Worker en /worker) -->
+<section id="lista" hidden style="padding:3rem 1.5rem;background:var(--calma);color:#fff;text-align:center">
+  <h2 style="font-family:'Playfair Display',serif;margin:0 0 .5rem">Recibe la guía de Malinalco y precio de huésped directo</h2>
+  <p style="margin:0 auto 1.2rem;max-width:560px">Fechas especiales, fiestas del pueblo y tarifas solo para quien reserva directo. Sin spam.</p>
+  <form id="listaForm" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;max-width:520px;margin:auto">
+    <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none">
+    <input type="email" id="listaEmail" required placeholder="tu@correo.com" aria-label="Tu correo" style="flex:1 1 240px;padding:.8rem 1rem;border-radius:8px;border:0;font-size:16px">
+    <button type="submit" class="btn-form" style="width:auto;margin:0">Quiero la guía</button>
+  </form>
+  <p style="font-size:.8rem;opacity:.85;margin-top:.8rem">Al enviar aceptas recibir correos de Cantera &amp; Calma. Puedes darte de baja cuando quieras.</p>
+  <p id="listaMsg" role="status" style="font-weight:600;margin-top:.5rem"></p>
+</section>
+<script>
+(function(){
+  var CC_LISTA_ENDPOINT = ''; // <- pega aquí la URL del Worker (ej. https://cc-lista.TU-CUENTA.workers.dev)
+  var sec=document.getElementById('lista'); if(!sec||!CC_LISTA_ENDPOINT) return;
+  sec.hidden=false;
+  var f=document.getElementById('listaForm'), m=document.getElementById('listaMsg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('listaEmail').value.trim();
+    m.textContent='Enviando…';
+    fetch(CC_LISTA_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,website:f.website.value,page:location.pathname})})
+    .then(function(r){ if(!r.ok) throw 0;
+      m.textContent='¡Listo! Revisa tu correo.'; f.reset();
+      if(typeof gtag==='function') gtag('event','generate_lead',{method:'lista_correo',page_path:location.pathname});
+    }).catch(function(){ m.textContent='No se pudo enviar. Escríbenos por WhatsApp: 55 6251 3258'; });
+  });
+})();
+</script>
+
 <!-- ===================== FOOTER ===================== -->
 <footer>
   <div class="footer-logo">Grupo Cantera & Calma</div>
