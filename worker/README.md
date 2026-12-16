@@ -1,7 +1,7 @@
 # Worker de captura de correo (cc-lista)
 
 Formulario `#lista` del home → este Worker → guarda en KV + correo de bienvenida (Resend) + aviso a ti.
-La sección está **oculta** hasta que pegues la URL en `CC_LISTA_ENDPOINT` (index.html). Así el merge no rompe nada.
+**Activo** desde 16-dic-2026: Worker `cc-lista` desplegado desde el panel de Cloudflare (https://cc-lista.schummi1987.workers.dev/). Si cambias `index.js` en el repo, pégalo de nuevo en el editor del Worker: no hay despliegue automático.
 
 ## Pasos (una sola vez)
 1. Resend: crea cuenta, verifica el dominio `canteraycalma.com` (registros DNS en Namecheap) y crea una API key.

@@ -5,7 +5,7 @@ compatibility_date = "2026-11-01"
 # 1) npx wrangler kv namespace create LISTA  -> pega el id aquí
 [[kv_namespaces]]
 binding = "LISTA"
-id = "PEGA_AQUI_EL_ID"
+id = "418d081f13994341a65b11eafc7b3b0a"
 
 [vars]
 FROM_EMAIL = "Cantera & Calma <hola@canteraycalma.com>"  # dominio verificado en Resend
