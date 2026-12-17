@@ -47,7 +47,7 @@ function bienvenidaHTML(guia) {
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#FBF8F1;border-radius:14px;overflow:hidden;border:1px solid #E6DCCB;">
 <tr><td align="center" style="padding:26px 24px 18px;font-family:${serif};font-size:24px;letter-spacing:1px;color:#23201B;">Cantera <span style="color:#B98B4E;">&amp;</span> Calma
 <div style="font-family:${sans};font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#8B5E3C;padding-top:6px;">Malinalco · Pueblo Mágico</div></td></tr>
-<tr><td><img src="${S}/ZonaArqueologica.jpg" width="600" alt="Zona arqueológica de Malinalco" style="display:block;width:100%;height:auto;border:0;"></td></tr>
+<tr><td><img src="${S}/images/correo/jardin-malinalco.jpg" width="600" alt="Jardín de Cantera &amp; Calma en Malinalco" style="display:block;width:100%;height:auto;border:0;"></td></tr>
 <tr><td style="padding:34px 40px 8px;font-family:${sans};color:#23201B;">
 <p style="margin:0 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#3B6357;font-weight:600;">Bienvenido a la lista</p>
 <h1 style="margin:0 0 16px;font-family:${serif};font-weight:600;font-size:30px;line-height:1.2;color:#23201B;">Malinalco te espera, y aquí tienes tu guía.</h1>
