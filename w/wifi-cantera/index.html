@@ -8,16 +8,8 @@
   <meta name="theme-color" content="#3B6357" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Fuentes e iconos cargados SIN bloquear el render: la página pinta al instante
-       aunque el huésped tenga mala señal o los CDN tarden/fallen (fallback a fuentes del sistema). -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  </noscript>
+  <!-- REGLA: esta página NO depende de nada externo para funcionar (ni CDN, ni librerías).
+       El QR va incrustado y los datos son HTML puro. La tipografía se pide al final, solo como adorno. -->
   <style>
     :root{
       --forest:#3B6357; --cantera:#8B5E3C; --arena:#F4EEE3; --gold:#B98B4E;
@@ -39,13 +31,13 @@
     .wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
 
     /* HERO */
-    .hero{position:relative;height:44vh;min-height:280px;max-height:420px;overflow:hidden;
+    .hero{position:relative;background-color:#3B6357;height:44vh;min-height:280px;max-height:420px;overflow:hidden;
       display:flex;align-items:flex-end;
       background-image:linear-gradient(180deg,rgba(35,32,27,0) 30%,rgba(35,32,27,.72) 100%),url('/images/huespedes/terraza1.webp');
       background-size:cover;background-position:center}
     @media (max-width:640px){
       .hero{height:52vh;
-        background-image:linear-gradient(180deg,rgba(35,32,27,0) 30%,rgba(35,32,27,.72) 100%),url('/images/huespedes/terraza2.webp')}
+        background-image:linear-gradient(180deg,rgba(35,32,27,0) 30%,rgba(35,32,27,.72) 100%),url('/images/huespedes/terraza2-movil.webp')}
     }
     .hero-inner{width:100%;max-width:560px;margin:0 auto;padding:0 20px 64px;color:#fff}
     .hero .kicker{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
@@ -72,7 +64,7 @@
     .qr-box{display:flex;flex-direction:column;align-items:center;gap:12px;
       background:var(--surface2);border-radius:18px;padding:22px;margin-bottom:22px}
     #qrcode{background:#fff;padding:14px;border-radius:14px;line-height:0;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-    #qrcode img,#qrcode canvas{display:block;border-radius:4px}
+    #qrcode svg{display:block;width:200px;height:200px}
     .qr-hint{font-size:.85rem;color:var(--text-soft);text-align:center;max-width:300px}
     .qr-hint b{color:var(--text)}
 
@@ -94,8 +86,8 @@
     .toggle5g{width:100%;text-align:left;background:transparent;border:1px dashed var(--border);
       color:var(--text-soft);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:.88rem;
       display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .toggle5g i.fa-chevron-down{transition:transform .2s}
-    .toggle5g[aria-expanded="true"] i.fa-chevron-down{transform:rotate(180deg)}
+    .toggle5g .chev{transition:transform .2s}
+    .toggle5g[aria-expanded="true"] .chev{transform:rotate(180deg)}
     .fivewrap{max-height:0;overflow:hidden;transition:max-height .3s ease}
     .fivewrap.open{max-height:200px}
     .fivewrap .val{margin-top:10px}
@@ -122,7 +114,7 @@
 <body>
   <div class="hero">
     <div class="hero-inner">
-      <div class="kicker"><i class="fa-solid fa-mug-hot"></i> Bienvenidos a casa</div>
+      <div class="kicker">☕ Bienvenidos a casa</div>
       <h1>Conéctate y ponte cómodo</h1>
     </div>
   </div>
@@ -130,47 +122,49 @@
   <div class="wrap">
     <div class="card">
       <div class="intro">
-        <span class="badge"><i class="fa-solid fa-wifi"></i> Red WiFi</span>
+        <span class="badge">📶 Red WiFi</span>
         <h2>Internet de alta velocidad</h2>
         <p>Escanea el código o copia la contraseña. Así de fácil.</p>
       </div>
 
       <div class="qr-box">
-        <div id="qrcode" role="img" aria-label="Código QR para conectarse al WiFi"></div>
-        <p class="qr-hint">📷 Abre la <b>cámara</b> de tu celular y apúntala al código. Toca la notificación para conectarte <b>sin escribir nada</b>.</p>
+        <!-- QR fijo. Si cambia la red o la contraseña hay que regenerarlo:
+             WIFI:T:WPA;S:<red>;P:<contraseña>;; -->
+        <div id="qrcode" role="img" aria-label="Código QR para conectarse al WiFi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path class="qrline" stroke="#23201b" d="M0 0.5h7m1 0h2m3 0h1m2 0h2m3 0h1m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h2m1 0h4m3 0h2m2 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h5m2 0h1m1 0h4m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h1m1 0h1m1 0h5m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m4 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m2 0h2m1 0h5m3 0h2m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h2m1 0h5m6 0h2m-25 1h1m2 0h6m2 0h1m1 0h2m2 0h2m4 0h1m1 0h1m2 0h1m1 0h3m-29 1h1m2 0h1m1 0h2m2 0h2m2 0h3m2 0h7m3 0h1m-29 1h1m1 0h1m4 0h3m1 0h2m3 0h1m1 0h2m1 0h1m1 0h2m1 0h3m-32 1h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h2m-31 1h2m3 0h2m1 0h5m3 0h1m4 0h2m1 0h7m-32 1h1m1 0h1m1 0h2m3 0h2m3 0h1m2 0h7m3 0h1m1 0h4m-33 1h1m3 0h1m1 0h2m3 0h1m1 0h1m1 0h1m3 0h2m8 0h2m-31 1h1m2 0h2m8 0h1m2 0h1m3 0h1m2 0h1m1 0h1m1 0h2m1 0h2m-32 1h1m1 0h1m1 0h1m1 0h2m2 0h1m4 0h3m2 0h1m1 0h2m1 0h2m1 0h1m2 0h2m-33 1h1m2 0h3m1 0h1m1 0h2m1 0h1m2 0h7m1 0h1m1 0h1m2 0h1m1 0h3m-33 1h3m3 0h4m3 0h3m1 0h4m1 0h2m2 0h4m1 0h2m-29 1h2m3 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h4m1 0h1m1 0h2m1 0h1m-33 1h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h2m2 0h3m5 0h2m-32 1h3m6 0h4m15 0h5m-33 1h1m1 0h1m3 0h2m6 0h1m3 0h6m2 0h1m2 0h1m1 0h2m-33 1h1m2 0h1m1 0h1m5 0h1m1 0h3m1 0h4m1 0h1m4 0h2m1 0h1m-31 1h2m3 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m4 0h10m-25 1h1m3 0h1m3 0h2m3 0h1m1 0h2m3 0h1m-29 1h7m1 0h1m4 0h3m1 0h1m1 0h1m2 0h3m1 0h1m1 0h4m-32 1h1m5 0h1m1 0h3m1 0h1m1 0h1m1 0h3m5 0h1m3 0h1m1 0h1m-31 1h1m1 0h3m1 0h1m1 0h2m1 0h4m1 0h2m1 0h3m1 0h6m3 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h2m1 0h3m-33 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m1 0h10m1 0h2m1 0h2m-33 1h1m5 0h1m2 0h2m2 0h1m5 0h2m1 0h2m4 0h1m1 0h3m-33 1h7m1 0h1m4 0h1m1 0h1m1 0h3m4 0h1m2 0h1m1 0h1"/></svg></div>
+        <p class="qr-hint">📷 Desde <b>otro dispositivo</b>, apunta la cámara al código. ¿Estás en este mismo celular? <b>Copia la contraseña</b> de abajo.</p>
       </div>
 
       <div class="field">
-        <label><i class="fa-solid fa-signal"></i> Nombre de red</label>
+        <label>Nombre de red</label>
         <div class="val">
           <span class="txt" id="ssid">Totalplay-B19E</span>
-          <button class="copy" data-copy="Totalplay-B19E"><i class="fa-regular fa-copy"></i> Copiar</button>
+          <button class="copy" data-copy="Totalplay-B19E">Copiar</button>
         </div>
       </div>
 
       <div class="field">
-        <label><i class="fa-solid fa-key"></i> Contraseña</label>
+        <label>Contraseña</label>
         <div class="val">
           <span class="txt mono" id="pass">B19E6F57N6m7GzD6</span>
-          <button class="copy" data-copy="B19E6F57N6m7GzD6"><i class="fa-regular fa-copy"></i> Copiar</button>
+          <button class="copy" data-copy="B19E6F57N6m7GzD6">Copiar</button>
         </div>
       </div>
 
       <button class="toggle5g" aria-expanded="false" id="toggle5g">
-        <span><i class="fa-solid fa-bolt" style="color:var(--gold)"></i> ¿Quieres más velocidad? Usa la red 5G</span>
-        <i class="fa-solid fa-chevron-down"></i>
+        <span>⚡ ¿Quieres más velocidad? Usa la red 5G</span>
+        <span class="chev" aria-hidden="true">▾</span>
       </button>
       <div class="fivewrap" id="fivewrap">
         <div class="val">
           <span class="txt">Totalplay-B19E-5G</span>
-          <button class="copy" data-copy="Totalplay-B19E-5G"><i class="fa-regular fa-copy"></i> Copiar</button>
+          <button class="copy" data-copy="Totalplay-B19E-5G">Copiar</button>
         </div>
         <p class="qr-hint" style="margin-top:10px">Misma contraseña. La 5G es más rápida cerca del módem; la normal llega más lejos.</p>
       </div>
 
       <a class="wa" target="_blank" rel="noopener"
          href="https://wa.me/525562513258?text=Hola%2C%20tengo%20una%20duda%20con%20el%20WiFi%20del%20departamento%20%F0%9F%98%8A">
-        <i class="fa-brands fa-whatsapp" style="font-size:1.3rem"></i> ¿Problemas para conectar? Escríbeme
+        💬 ¿Problemas para conectar? Escríbeme
       </a>
     </div>
 
@@ -182,25 +176,7 @@
 
   <div class="toast" id="toast">¡Copiado!</div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
-          onerror="var q=document.getElementById('qrcode');if(q){q.style.cssText='padding:20px;color:#6E6152;font-size:.85rem;text-align:center';q.textContent='Usa la contraseña de abajo para conectarte.';}"></script>
   <script>
-    // QR WiFi (2.4G, máxima compatibilidad). Formato estándar WIFI:...
-    (function(){
-      var payload = "WIFI:T:WPA;S:Totalplay-B19E;P:B19E6F57N6m7GzD6;;";
-      var size = Math.min(220, Math.max(180, window.innerWidth - 140));
-      try {
-        new QRCode(document.getElementById("qrcode"), {
-          text: payload, width: size, height: size,
-          colorDark: "#23201B", colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      } catch(e){
-        document.getElementById("qrcode").innerHTML =
-          '<p style="padding:20px;color:#6E6152;font-size:.85rem">Usa la contraseña de abajo para conectarte.</p>';
-      }
-    })();
-
     // Copiar
     var toast = document.getElementById('toast');
     function showToast(msg){ toast.textContent = msg; toast.classList.add('show');
@@ -210,7 +186,7 @@
         var text = btn.getAttribute('data-copy');
         var done = function(){
           var orig = btn.innerHTML;
-          btn.classList.add('ok'); btn.innerHTML = '<i class="fa-solid fa-check"></i> Listo';
+          btn.classList.add('ok'); btn.innerHTML = '✓ Listo';
           showToast('¡Copiado!');
           setTimeout(function(){ btn.classList.remove('ok'); btn.innerHTML = orig; }, 1600);
         };
@@ -231,6 +207,13 @@
     t5.addEventListener('click', function(){
       var open = fw.classList.toggle('open');
       t5.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Tipografía de marca: solo después de que todo ya cargó; si falla, no pasa nada.
+    window.addEventListener('load', function(){
+      var l = document.createElement('link'); l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap';
+      document.head.appendChild(l);
     });
   </script>
 </body>
