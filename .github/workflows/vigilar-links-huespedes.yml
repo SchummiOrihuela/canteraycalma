@@ -1,0 +1,35 @@
+# Revisa los links que reciben los huéspedes. Si alguno falla, el workflow queda en rojo
+# y GitHub avisa por correo (según tus preferencias de notificaciones de Actions).
+name: Vigilar links de huéspedes
+
+on:
+  schedule:
+    - cron: "17 */2 * * *" # cada 2 horas; GitHub puede retrasarlo
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Abrir cada link y confirmar su contenido
+        run: |
+          fallas=0
+          revisar() {
+            url="$1"; texto="$2"
+            for intento in 1 2 3; do
+              if curl -fsSL --max-time 20 "$url" -o pagina.html && grep -qF "$texto" pagina.html; then
+                echo "OK     $url"
+                return
+              fi
+              sleep 30
+            done
+            echo "::error::Link caído o incompleto: $url"
+            fallas=1
+          }
+          revisar "https://www.canteraycalma.com/w/wifi-cantera/" 'id="pass"'
+          revisar "https://www.canteraycalma.com/c/mapa-cantera/" 'Av. del Progreso 24'
+          revisar "https://www.canteraycalma.com/" "</html>"
+          exit $fallas
