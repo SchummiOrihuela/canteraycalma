@@ -15,7 +15,10 @@
     'trail-nocturno-malinalco':           '2026-12-19',
     'navidad-posadas-malinalco':          '2026-12-25',
     'ano-nuevo-malinalco':                '2027-01-01',
-    'que-hacer-malinalco-enero-2027':     '2027-01-31'
+    'que-hacer-malinalco-enero-2027':     '2027-01-31',
+    'puente-febrero-malinalco':           '2027-02-01',
+    'fiesta-san-guillermo-malinalco':     '2027-02-10',
+    'calendario-fiestas-malinalco':       '2027-12-31'
   };
 
   var prueba = /[?&]fecha=(\d{4}-\d{2}-\d{2})(?:&|$)/.exec(location.search);
