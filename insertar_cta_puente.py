@@ -106,7 +106,7 @@ DATA = {
         "La Judea / Semana Santa"),
     "malinalco-con-familia": (
         "Unas vacaciones en familia empiezan por el lugar correcto",
-        "Espacio, cocina equipada y ubicación a pasos de todo para los peques. Desde <strong>$600/noche</strong>, reserva directa sin comisión de Airbnb.",
+        "Espacio, cocina equipada y ubicación a pasos de todo para los peques. Desde <strong>$1,400/noche</strong>, reserva directa sin comisión de Airbnb.",
         "Malinalco con familia"),
     "malinalco-pueblo-magico-historia": (
         "¿Te enamoró la historia de Malinalco?",
