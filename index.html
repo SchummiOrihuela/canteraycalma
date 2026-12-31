@@ -408,6 +408,8 @@
       gtag('event','click_whatsapp',{link_text:label,button_location:loc,page_path:location.pathname});
     } else if(href.indexOf('airbnb')>-1){
       gtag('event','click_airbnb',{link_text:label,button_location:loc,page_path:location.pathname});
+    } else if(/^https:\/\/(www\.)?enmalinalco\.com\//.test(a.href)){
+      gtag('event','click_enmalinalco',{link_text:label,button_location:loc,page_path:location.pathname});
     }
   }
   document.addEventListener('click',function(e){
@@ -616,6 +618,38 @@
       .depto-img {
         width: 100%; height: 250px; object-fit: cover; display: block; background: #f2f2f2;
       }
+      .depto-photo-link { display: block; overflow: hidden; position: relative; }
+      .photo-pill {
+        position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 0.4rem;
+        background: rgba(35,32,27,0.78); color: #fff; font-size: 0.78rem; font-weight: 600;
+        padding: 0.4rem 0.8rem; border-radius: 20px; transition: background 0.2s;
+      }
+      .depto-photo-link:hover .photo-pill { background: var(--forest); }
+      .photo-pill svg, .depto-ficha svg {
+        width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
+        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+      }
+      /* Botón a la ficha completa en enmalinalco.com */
+      .depto-ficha {
+        display: flex; align-items: center; gap: 0.8rem; width: 100%; margin-top: 0.3rem;
+        padding: 0.7rem 0.9rem; border-radius: 14px; text-decoration: none;
+        background: var(--surface2); color: var(--text); border: 1.5px solid var(--gold-line);
+        transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      }
+      .depto-ficha:hover { transform: translateY(-2px); border-color: #B98B4E; box-shadow: 0 10px 24px rgba(185,139,78,0.25); }
+      .depto-ficha:focus-visible { outline: 3px solid var(--cantera); outline-offset: 2px; }
+      .ficha-icon {
+        display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+        border-radius: 11px; background: #8B5E3C; color: #fff;
+      }
+      .ficha-text { flex: 1; min-width: 0; position: relative; }
+      .ficha-text strong { display: block; font-family: 'Fraunces', serif; font-size: 1.05rem; line-height: 1.25; }
+      .ficha-text small { display: block; font-size: 0.78rem; color: var(--text-soft); line-height: 1.35; }
+      .ficha-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .depto-ficha .ficha-arrow { color: var(--cantera); transition: transform 0.25s; }
+      .depto-ficha:hover .ficha-arrow { transform: translateX(4px); }
+      @media (prefers-reduced-motion: reduce) { .depto-ficha, .depto-ficha:hover, .depto-ficha:hover .ficha-arrow { transform: none; transition: none; } }
+      .depto-photo-link:focus-visible { outline: 3px solid var(--cantera); outline-offset: -3px; }
       .depto-body { padding: 1.5rem; }
       .depto-badge {
         background: var(--surface2); color: var(--cantera); font-size: 0.75rem;
@@ -893,7 +927,9 @@
       .wa-widget {
         position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 9999;
         display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem;
+        pointer-events: none; /* el área invisible del menú cerrado no debe bloquear toques */
       }
+      .wa-fab { pointer-events: auto; }
       .wa-menu {
         display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;
         opacity: 0; pointer-events: none; transform: translateY(12px) scale(0.96);
@@ -1263,7 +1299,7 @@
 
       <!-- CANTERA -->
       <div class="depto-card">
-        <picture style="display:block"><source srcset="./images/propiedades/depa-cantera.webp" type="image/webp"><img src="./images/propiedades/depa-cantera.jpeg" alt="Departamento Cantera en Malinalco - Cantera y Calma" class="depto-img" loading="lazy"></picture>
+        <a href="https://enmalinalco.com/negocio/cantera-y-calma" class="depto-photo-link" target="_blank" rel="noopener" aria-label="Ver todas las fotos de Departamento Cantera en enmalinalco.com (abre otra pestaña)" data-ga-label="Foto - Depto Cantera"><picture style="display:block"><source srcset="./images/propiedades/depa-cantera.webp" type="image/webp"><img src="./images/propiedades/depa-cantera.jpeg" alt="Departamento Cantera en Malinalco - Cantera y Calma" class="depto-img" loading="lazy"></picture><span class="photo-pill" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4.5 4.5"/></svg> Ver todas las fotos</span></a>
         <div class="depto-body">
           <span class="depto-badge">Depa completo</span>
           <h3 class="depto-name">Departamento Cantera</h3>
@@ -1287,13 +1323,18 @@
           </div>
           <div class="depto-actions">
             <a href="https://wa.me/5215562513258?text=Hola!%20Vi%20su%20p%C3%A1gina%20web%20y%20me%20interesa%20el%20*Departamento%20Cantera*%20en%20Malinalco.%20%C2%BFTienen%20disponibilidad%3F%20%F0%9F%8F%A0" class="depto-link-wa" target="_blank" rel="noopener" data-ga-label="Tarjeta - Depto Cantera"><i class="fa-brands fa-whatsapp ico"></i> Reservar directo</a>
+            <a href="https://enmalinalco.com/negocio/cantera-y-calma" class="depto-ficha" target="_blank" rel="noopener" data-ga-label="Ver fotos y detalles - Depto Cantera">
+              <span class="ficha-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4.5 4.5"/></svg></span>
+              <span class="ficha-text"><strong>Ver fotos y detalles</strong><small>Galería completa, qué incluye y horarios</small><span class="ficha-sr"> de Departamento Cantera (abre otra pestaña)</span></span>
+              <svg class="ficha-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
         </div>
       </div>
 
       <!-- CALMA -->
       <div class="depto-card">
-        <picture style="display:block"><source srcset="./images/propiedades/depa-calma.webp" type="image/webp"><img src="./images/propiedades/depa-calma.jpeg" alt="Departamento Calma en Malinalco - Cantera y Calma" class="depto-img" loading="lazy"></picture>
+        <a href="https://enmalinalco.com/negocio/departamento-calma" class="depto-photo-link" target="_blank" rel="noopener" aria-label="Ver todas las fotos de Departamento Calma en enmalinalco.com (abre otra pestaña)" data-ga-label="Foto - Depto Calma"><picture style="display:block"><source srcset="./images/propiedades/depa-calma.webp" type="image/webp"><img src="./images/propiedades/depa-calma.jpeg" alt="Departamento Calma en Malinalco - Cantera y Calma" class="depto-img" loading="lazy"></picture><span class="photo-pill" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4.5 4.5"/></svg> Ver todas las fotos</span></a>
         <div class="depto-body">
           <span class="depto-badge">Depa completo</span>
           <h3 class="depto-name">Departamento Calma</h3>
@@ -1317,13 +1358,18 @@
           </div>
           <div class="depto-actions">
             <a href="https://wa.me/5215562513258?text=Hola!%20Vi%20su%20p%C3%A1gina%20web%20y%20me%20interesa%20el%20*Departamento%20Calma*%20en%20Malinalco.%20%C2%BFTienen%20disponibilidad%3F%20%F0%9F%8C%99" class="depto-link-wa" target="_blank" rel="noopener" data-ga-label="Tarjeta - Depto Calma"><i class="fa-brands fa-whatsapp ico"></i> Reservar directo</a>
+            <a href="https://enmalinalco.com/negocio/departamento-calma" class="depto-ficha" target="_blank" rel="noopener" data-ga-label="Ver fotos y detalles - Depto Calma">
+              <span class="ficha-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4.5 4.5"/></svg></span>
+              <span class="ficha-text"><strong>Ver fotos y detalles</strong><small>Galería completa, qué incluye y horarios</small><span class="ficha-sr"> de Departamento Calma (abre otra pestaña)</span></span>
+              <svg class="ficha-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
         </div>
       </div>
 
       <!-- MARNE 13 -->
       <div class="depto-card">
-        <picture style="display:block"><source srcset="./images/propiedades/casa-marne13.webp" type="image/webp"><img src="./images/propiedades/casa-marne13.jpeg" alt="Casa Marne 13 en Malinalco - Cantera y Calma" class="depto-img" loading="lazy"></picture>
+        <a href="https://enmalinalco.com/negocio/casa-marne-13" class="depto-photo-link" target="_blank" rel="noopener" aria-label="Ver todas las fotos de Casa Marne 13 en enmalinalco.com (abre otra pestaña)" data-ga-label="Foto - Casa Marne 13"><picture style="display:block"><source srcset="./images/propiedades/casa-marne13.webp" type="image/webp"><img src="./images/propiedades/casa-marne13.jpeg" alt="Casa Marne 13 en Malinalco - Cantera y Calma" class="depto-img" loading="lazy"></picture><span class="photo-pill" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4.5 4.5"/></svg> Ver todas las fotos</span></a>
         <div class="depto-body">
           <span class="depto-badge">Casa completa</span>
           <h3 class="depto-name">Casa Marne 13</h3>
@@ -1347,13 +1393,18 @@
           </div>
           <div class="depto-actions">
             <a href="https://wa.me/5215562513258?text=Hola!%20Vi%20su%20p%C3%A1gina%20web%20y%20me%20interesa%20la%20*Casa%20Marne%2013*%20en%20Malinalco.%20%C2%BFTienen%20disponibilidad%3F%20%F0%9F%8F%A1" class="depto-link-wa" target="_blank" rel="noopener" data-ga-label="Tarjeta - Casa Marne 13"><i class="fa-brands fa-whatsapp ico"></i> Reservar directo</a>
+            <a href="https://enmalinalco.com/negocio/casa-marne-13" class="depto-ficha" target="_blank" rel="noopener" data-ga-label="Ver fotos y detalles - Casa Marne 13">
+              <span class="ficha-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4.5 4.5"/></svg></span>
+              <span class="ficha-text"><strong>Ver fotos y detalles</strong><small>Galería completa, qué incluye y horarios</small><span class="ficha-sr"> de Casa Marne 13 (abre otra pestaña)</span></span>
+              <svg class="ficha-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
         </div>
       </div>
 
       <!-- MAGIA -->
       <div class="depto-card">
-        <picture style="display:block"><source srcset="./images/propiedades/habitacion-magia.webp" type="image/webp"><img src="./images/propiedades/habitacion-magia.jpeg" alt="Habitación Magia en Malinalco - Cantera y Calma" class="depto-img" loading="lazy"></picture>
+        <a href="https://enmalinalco.com/negocio/habitacion-magia" class="depto-photo-link" target="_blank" rel="noopener" aria-label="Ver todas las fotos de Habitación Magia en enmalinalco.com (abre otra pestaña)" data-ga-label="Foto - Hab. Magia"><picture style="display:block"><source srcset="./images/propiedades/habitacion-magia.webp" type="image/webp"><img src="./images/propiedades/habitacion-magia.jpeg" alt="Habitación Magia en Malinalco - Cantera y Calma" class="depto-img" loading="lazy"></picture><span class="photo-pill" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4.5 4.5"/></svg> Ver todas las fotos</span></a>
         <div class="depto-body">
           <span class="depto-badge">Habitación</span>
           <h3 class="depto-name">Habitación Magia</h3>
@@ -1375,6 +1426,11 @@
           </div>
           <div class="depto-actions">
             <a href="https://wa.me/5215562513258?text=Hola!%20Vi%20su%20p%C3%A1gina%20web%20y%20me%20interesa%20la%20*Habitaci%C3%B3n%20Magia*%20en%20Malinalco.%20%C2%BFTienen%20disponibilidad%3F%20%E2%9C%A8" class="depto-link-wa" target="_blank" rel="noopener" data-ga-label="Tarjeta - Habitacion Magia"><i class="fa-brands fa-whatsapp ico"></i> Reservar directo</a>
+            <a href="https://enmalinalco.com/negocio/habitacion-magia" class="depto-ficha" target="_blank" rel="noopener" data-ga-label="Ver fotos y detalles - Hab. Magia">
+              <span class="ficha-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4.5 4.5"/></svg></span>
+              <span class="ficha-text"><strong>Ver fotos y detalles</strong><small>Galería completa, qué incluye y horarios</small><span class="ficha-sr"> de Habitación Magia (abre otra pestaña)</span></span>
+              <svg class="ficha-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -2584,7 +2640,7 @@
   }
 
   /* ---- Lightbox de galería ---- */
-  .depto-img, .host-photo { cursor: zoom-in; }
+  .host-photo { cursor: zoom-in; }
   #lightbox {
     position: fixed; inset: 0; z-index: 9999; display: none;
     align-items: center; justify-content: center;
@@ -2696,14 +2752,15 @@
       });
     });
 
-    // 5) Lightbox de galería (fotos de propiedades + host)
+    // 5) Lightbox de galería (foto del host; las fotos de propiedades abren su ficha en enmalinalco.com)
     var lb = document.getElementById('lightbox');
     if (lb) {
       var lbImg = lb.querySelector('img');
       var gallery = Array.prototype.slice.call(
-        document.querySelectorAll('.depto-img, .host-photo')
+        document.querySelectorAll('.host-photo')
       );
       var idx = 0;
+      if (gallery.length < 2) lb.querySelectorAll('.lb-nav').forEach(function (b) { b.style.display = 'none'; });
       function show(i) {
         idx = (i + gallery.length) % gallery.length;
         var src = gallery[idx];
