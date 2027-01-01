@@ -1336,6 +1336,31 @@
   </div>
 </section>
 
+<!-- ===================== RESEÑAS ===================== -->
+<section id="resenas" aria-labelledby="resenas-titulo">
+  <div class="container">
+    <div class="section-tag">Reseñas</div>
+    <h2 class="section-title" id="resenas-titulo">Lo que dicen nuestros huéspedes</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"El lugar superó todas nuestras expectativas. Las instalaciones impecables, la atención increíble y las recomendaciones locales hicieron que nuestra estancia fuera perfecta."</p>
+        <div class="review-author">— Andrea M. · Ciudad de México · Airbnb</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Exactamente como en las fotos. El espacio tiene todo lo necesario, el anfitrión siempre disponible. Sin duda volvemos. Malinalco es un destino que no te puedes perder."</p>
+        <div class="review-author">— Carlos & Familia · Guadalajara · Airbnb</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Excelente ubicación, muy cerca del centro y de la zona arqueológica. El departamento limpio, cómodo y con todos los servicios. Regresaremos pronto."</p>
+        <div class="review-author">— Familia Rodríguez · Toluca · Airbnb</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== STATS ===================== -->
 <div class="stats">
   <div class="stat-item">
@@ -1670,25 +1695,6 @@
         <p>No rentamos espacios — creamos experiencias. Cada huésped recibe guías personalizadas de dónde comer, qué visitar y los secretos que solo un local conoce. Por eso el 95% de nuestras reseñas son de 5 estrellas.</p>
         <p>Somos la 3er generación viviendo y respirando Malinalco. Y queremos que lo sientas así, cada vez que nos visites.</p>
         <div class="host-signature">— Emmanuel Orihuela</div>
-      </div>
-    </div>
-
-    <!-- MEJORA 5: Reseñas reales con nombre -->
-    <div class="reviews-grid">
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">"El lugar superó todas nuestras expectativas. Las instalaciones impecables, la atención increíble y las recomendaciones locales hicieron que nuestra estancia fuera perfecta."</p>
-        <div class="review-author">— Andrea M. · Ciudad de México · Airbnb</div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">"Exactamente como en las fotos. El espacio tiene todo lo necesario, el anfitrión siempre disponible. Sin duda volvemos. Malinalco es un destino que no te puedes perder."</p>
-        <div class="review-author">— Carlos & Familia · Guadalajara · Airbnb</div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">"Excelente ubicación, muy cerca del centro y de la zona arqueológica. El departamento limpio, cómodo y con todos los servicios. Regresaremos pronto."</p>
-        <div class="review-author">— Familia Rodríguez · Toluca · Airbnb</div>
       </div>
     </div>
   </div>
@@ -2687,6 +2693,24 @@
     .hero-btns { flex-direction: column; gap: 0.6rem; }
     #departamentos { padding: 3.5rem 1.25rem; }
     .deptos-grid { margin-top: 2rem; }
+  }
+  /* ===================== RESEÑAS BAJO ALOJAMIENTOS (ene 2027) ===================== */
+  #resenas { background: var(--bg); padding: 4rem 2rem; }
+  #resenas .reviews-grid { margin-top: 1.5rem; }
+  #resenas .review-card {
+    background: var(--surface); color: var(--text); border: 1.5px solid var(--gold-line);
+    backdrop-filter: none; box-shadow: var(--card-shadow);
+  }
+  #resenas .review-stars { color: var(--gold); letter-spacing: 0.1em; }
+  #resenas .review-text { opacity: 1; }
+  #resenas .review-author { opacity: 1; color: var(--text-soft); }
+  @media (max-width: 768px) {
+    #resenas { padding: 3rem 1.25rem; }
+    #resenas .reviews-grid {
+      display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin-inline: -1.25rem; padding: 0.25rem 1.25rem 1rem; scroll-padding-inline: 1.25rem;
+    }
+    #resenas .review-card { flex: 0 0 84%; scroll-snap-align: start; }
   }
 </style>
 
