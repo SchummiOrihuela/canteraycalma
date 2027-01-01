@@ -68,7 +68,7 @@
       var d = distancia(l);
       pines[l.id] = L.marker([l.lat, l.lng], {
         title: l.nombre, alt: l.nombre, zIndexOffset: l.tipo === 'casa' ? 1000 : 0,
-        icon: L.divIcon({ className: 'mapa-pin mapa-pin-' + l.tipo, html: '<i class="fa-solid ' + ICONO[l.tipo] + '"></i>', iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -16] })
+        icon: L.divIcon({ className: 'mapa-pin mapa-pin-' + l.tipo, html: '<i class="fa-solid ' + ICONO[l.tipo] + '"></i>', iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] })
       }).bindPopup('<strong>' + esc(l.nombre) + '</strong><span>' + esc(l.sub) + '</span>' +
         (d ? '<small>A ' + d + ' de Cantera & Calma</small>' : '') +
         (l.tipo === 'casa' ? '<a href="#departamentos">Ver alojamientos</a>'
@@ -100,7 +100,7 @@
     var ver = visibles();
     L_.forEach(function (l) { if (ver.indexOf(l) < 0) pines[l.id].remove(); else pines[l.id].addTo(mapa); });
     var cerca = ver.filter(function (l) { return !l.lejos; }).map(function (l) { return [l.lat, l.lng]; });
-    mapa.fitBounds(cerca, { padding: [44, 44], maxZoom: 16, animate: !calmo });
+    mapa.fitBounds(cerca, { padding: [44, 44], maxZoom: 17, animate: !calmo });
   }
 
   function filtrar(f) { filtro = f; pintar(); }
@@ -109,7 +109,7 @@
     var l = L_.filter(function (x) { return x.id === id; })[0];
     cargar().then(function () {
       mapa.invalidateSize();
-      mapa.setView([l.lat, l.lng], Math.max(mapa.getZoom(), 16), { animate: false });
+      mapa.setView([l.lat, l.lng], l.lejos ? 15 : 18, { animate: false });
       pines[id].openPopup();
     }, function () {});
   }
