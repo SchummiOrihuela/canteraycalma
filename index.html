@@ -1153,6 +1153,44 @@
       html.dark .theme-toggle .icon-sun  { display: block; }
       html.dark .theme-toggle .icon-moon { display: none; }
     </style>
+<style>
+/* Mapa de comer y visitar */
+#mapa { background: var(--surface2); padding-bottom: 1rem; scroll-margin-top: 70px; }
+.mapa-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.5rem 0 1rem; }
+.mapa-filtros button { font: inherit; font-size: .9rem; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.mapa-filtros button[aria-pressed="true"] { background: #3B6357; border-color: #3B6357; color: #fff; }
+.mapa-caja { display: grid; grid-template-columns: 300px 1fr; height: 520px; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--surface); box-shadow: var(--card-shadow); }
+.mapa-lista { position: relative; list-style: none; margin: 0; padding: 8px; overflow-y: auto; }
+.mapa-lista button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 10px; border: 0; border-radius: 12px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.mapa-lista button:hover, .mapa-lista button[aria-pressed="true"] { background: var(--surface2); }
+.mapa-lista i { width: 20px; text-align: center; }
+.mapa-lista b { display: block; font-size: .92rem; font-weight: 600; line-height: 1.25; }
+.mapa-lista small { color: var(--text-soft); font-size: .8rem; }
+.mapa-c-casa { color: var(--gold); } .mapa-c-comer { color: var(--cantera); } .mapa-c-visitar { color: var(--forest); }
+.mapa-marco { position: relative; min-width: 0; }
+.mapa-lienzo { position: absolute; inset: 0; z-index: 0; background: #E9E2D3; font-family: inherit; }
+.mapa-lienzo .leaflet-tile-pane { filter: sepia(.25) saturate(.85); }
+.mapa-aviso { position: absolute; left: 12px; top: 12px; z-index: 1; padding: 8px 14px; border: 0; border-radius: 999px; background: rgba(35,32,27,.82); color: #fff; font: inherit; font-size: .82rem; white-space: nowrap; pointer-events: none; }
+.mapa-pin { display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.35); color: #fff; font-size: 14px; }
+.mapa-pin-comer { background: #8B5E3C; } .mapa-pin-visitar { background: #3B6357; } .mapa-pin-casa { background: #23201B; color: #E3BC82; }
+.mapa-popup .leaflet-popup-content-wrapper { border-radius: 14px; }
+.mapa-popup .leaflet-popup-content { margin: 14px 16px; line-height: 1.4; color: #23201B; }
+.mapa-popup strong { display: block; font-size: 15px; padding-right: 10px; }
+.mapa-popup span, .mapa-popup small { display: block; color: #6E6152; font-size: 13px; }
+.mapa-popup .leaflet-popup-content a { display: block; margin-top: 10px; padding: 10px; border-radius: 999px; background: #3B6357; color: #fff; font-size: 13px; font-weight: 600; text-align: center; text-decoration: none; }
+.mapa-ver { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: .75rem; color: var(--forest); font-weight: 600; text-decoration: none; }
+.mapa-ver:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+  .mapa-caja { display: flex; flex-direction: column-reverse; height: auto; }
+  .mapa-marco { height: 380px; }
+  .mapa-filtros { gap: 6px; }
+  .mapa-filtros button { padding: 0 12px; font-size: .84rem; }
+  .mapa-lista { display: flex; gap: 6px; overflow-x: auto; }
+  .mapa-lista li { flex: 0 0 auto; }
+  .mapa-lista button { white-space: nowrap; background: var(--surface2); }
+  .mapa-lista button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--forest); }
+}
+</style>
 </head>
 <body>
 
@@ -1500,6 +1538,27 @@
   </div>
 </section>
 
+<!-- ===================== MAPA: COMER Y VISITAR ===================== -->
+<section id="mapa" aria-labelledby="mapa-titulo">
+  <div class="container">
+    <div class="section-tag">Malinalco en un mapa</div>
+    <h2 class="section-title" id="mapa-titulo">Todo lo que tendrás cerca</h2>
+    <p class="section-sub">Dónde comer y qué visitar, con la distancia desde tu hospedaje. Elige un lugar y míralo en el mapa.</p>
+    <div class="mapa-filtros" role="group" aria-label="Qué mostrar en el mapa">
+      <button type="button" data-filtro="todo" aria-pressed="true">Todo</button>
+      <button type="button" data-filtro="comer" aria-pressed="false">Dónde comer</button>
+      <button type="button" data-filtro="visitar" aria-pressed="false">Qué visitar</button>
+    </div>
+    <div class="mapa-caja">
+      <ul class="mapa-lista" aria-label="Lugares en el mapa"></ul>
+      <div class="mapa-marco">
+        <div class="mapa-lienzo" role="region" aria-label="Mapa de Malinalco"></div>
+        <div class="mapa-aviso" role="status" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== DÓNDE COMER ===================== -->
 <section id="comer">
   <div class="container">
@@ -1507,6 +1566,7 @@
       <div class="section-tag">Guía gastronómica</div>
       <h2 class="section-title">¿Dónde comer en Malinalco?</h2>
       <p class="section-sub">Nuestra selección personal de los mejores lugares. Representa la experiencia viva de los visitantes de todo el mundo.</p>
+      <a href="#mapa" class="mapa-ver" data-mapa-ver="comer"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Ver en el mapa</a>
     </div>
     <ul class="place-list">
       <li><a href="https://maps.app.goo.gl/CxtUnretmjyBDofN6" class="place" target="_blank" rel="noopener">
@@ -1570,6 +1630,7 @@
     <div class="section-tag">Explora el destino</div>
     <h2 class="section-title">¿Qué visitar en Malinalco?</h2>
     <p class="section-sub">Nuestra guía local con los mejores lugares para conocer. Malinalco tiene mucho más que ofrecer de lo que imaginas.</p>
+      <a href="#mapa" class="mapa-ver" data-mapa-ver="visitar"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Ver en el mapa</a>
 
     <ul class="place-list">
       <li><a href="https://goo.gl/maps/93hZW3hCDkwt5A748?coh=178571&entry=tt" class="place" target="_blank" rel="noopener">
@@ -2795,5 +2856,7 @@
 </script>
 
 <script src="/vigencia-eventos.js"></script>
+<script src="/mapa/lugares.js" defer></script>
+<script src="/mapa/mapa.js" defer></script>
 </body>
 </html>
